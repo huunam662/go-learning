@@ -1,0 +1,23 @@
+// Function closures
+// Go functions may be closures. A closure is a function value that references variables from outside its body. The function may access and assign to the referenced variables; in this sense the function is "bound" to the variables.
+
+// For example, the adder function returns a closure. Each closure is bound to its own sum variable.
+
+package main
+
+import "fmt"
+
+func summer() func(int, int) int {
+
+	return func(a, b int) int {
+		return a - b
+	}
+
+}
+
+func main() {
+	summer := summer()
+	for i := 0; i < 10; i++ {
+		fmt.Println(summer(i*i, i*i/2))
+	}
+}
